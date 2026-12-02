@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na Validade – Protótipo de baixa fidelidade</title>
+<style>
+:root{--bg:#f4f4f2;--ink:#222;--line:#555;--soft:#ddd;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1d1d;--ink:#eee;--line:#aaa;--soft:#444;--card:#2a2a2a}}
+body{font-family:"Comic Sans MS","Segoe Print",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:24px}
+h1{font-size:1.4rem;margin:0 0 4px} p.sub{margin:0 0 24px;opacity:.8;font-family:system-ui}
+.wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:center}
+.col{width:300px}
+.phone{width:300px;height:560px;border:3px solid var(--line);border-radius:28px;background:var(--card);position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
+.top{border-bottom:2px solid var(--line);padding:14px;font-weight:bold;font-size:1.05rem}
+.body{flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;overflow:hidden;font-size:.82rem}
+.nav{border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:8px 0;font-size:.75rem}
+.nav div{text-align:center;padding:2px 8px}.nav .on{border-bottom:3px solid var(--line);font-weight:bold}
+.box{border:2px solid var(--line);border-radius:8px;padding:7px 9px}
+.input{border:2px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--ink);opacity:.75}
+.btn{border:2px solid var(--line);border-radius:20px;padding:8px;text-align:center;font-weight:bold;background:var(--soft)}
+.cam{border:2px dashed var(--line);height:110px;display:flex;align-items:center;justify-content:center;border-radius:8px;position:relative}
+.cam:before,.cam:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px)) ,linear-gradient(to bottom right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px));opacity:.25}
+.cam span{background:var(--card);padding:2px 8px;z-index:1}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{display:flex;gap:8px;align-items:center}
+.ph{width:36px;height:36px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:.6rem}
+.tag{border:2px solid var(--line);border-radius:12px;padding:1px 8px;font-size:.72rem;margin-left:auto;white-space:nowrap}
+.chips{display:flex;gap:6px}.chips div{border:2px solid var(--line);border-radius:14px;padding:3px 10px;font-size:.75rem}.chips .on{background:var(--soft);font-weight:bold}
+.lbl{font-size:.7rem;opacity:.8;margin-bottom:2px}
+.note{margin-top:12px;border-left:4px solid var(--line);padding:4px 10px;font-family:system-ui;font-size:.82rem}
+.note b{display:block}
+.arrow{font-family:system-ui;font-size:.75rem;text-align:center;opacity:.8}
+.sum{display:flex;gap:6px}.sum .box{flex:1;text-align:center}.sum big{font-size:1.2rem;font-weight:bold;display:block}
+</style></head><body>
+<h1>Na Validade – Protótipo de baixa fidelidade</h1>
+<p class="sub">Controle de estoque e validade para pequenos comércios · 3 telas · 2 APIs (Open Food Facts e BrasilAPI)</p>
+<div class="wrap">
+
+<div class="col"><div class="phone">
+ <div class="top">Validades</div>
+ <div class="body">
+  <div class="sum"><div class="box"><big>2</big>Vencidos</div><div class="box"><big>3</big>Até 7 dias</div><div class="box"><big>12</big>Em dia</div></div>
+  <div class="chips"><div class="on">Todos</div><div>Vencidos</div><div>Até 7 dias</div><div>Em dia</div></div>
+  <div class="box item"><div class="ph">foto</div><div>Leite integral 1L<br><small>Lote L2611 · 24 un.</small></div><span class="tag">2 dias</span></div>
+  <div class="box item"><div class="ph">foto</div><div>Iogurte natural<br><small>Lote L2598 · 10 un.</small></div><span class="tag">vencido</span></div>
+  <div class="box item"><div class="ph">foto</div><div>Biscoito recheado<br><small>Lote L2502 · 40 un.</small></div><span class="tag">45 dias</span></div>
+  <div class="box item"><div class="ph">foto</div><div>Suco de uva 1L<br><small>18 un.</small></div><span class="tag">20 dias</span></div>
+  <div class="btn" style="margin-top:auto">+ Novo produto</div>
+ </div>
+ <div class="nav"><div class="on">Validades</div><div>Produto</div><div>Comércio</div></div>
+</div>
+<div class="note"><b>Tela 3 · Lista de validades</b>Resumo e lista ordenada pelo prazo, com destaque conforme o aviso configurado (3, 7 ou 15 dias). Lê os dados salvos no aparelho.</div></div>
+
+<div class="col"><div class="phone">
+ <div class="top">Novo produto</div>
+ <div class="body">
+  <div class="cam"><span>Câmera / leitor de código de barras</span></div>
+  <div><div class="lbl">Ou digite o código</div><div class="row"><div class="input" style="flex:3">Ex.: 7891000100103</div><div class="btn" style="padding:6px">Buscar</div></div></div>
+  <div class="box item"><div class="ph">foto</div><div>Nome e marca preenchidos pela API<br><small>Embalagem: 1 L</small></div></div>
+  <div><div class="lbl">Nome do produto</div><div class="input">Preenchido pela busca ou digitado</div></div>
+  <div class="row"><div><div class="lbl">Data de validade</div><div class="input">dd/mm/aaaa</div></div><div><div class="lbl">Quantidade</div><div class="input">24</div></div></div>
+  <div><div class="lbl">Lote (opcional)</div><div class="input">Ex.: L2611</div></div>
+  <div class="btn" style="margin-top:auto">Salvar produto</div>
+ </div>
+ <div class="nav"><div>Validades</div><div class="on">Produto</div><div>Comércio</div></div>
+</div>
+<div class="note"><b>Tela 1 · Cadastro de produto</b>Consome a <b style="display:inline">Open Food Facts</b>: <code>GET /api/v2/product/{código}.json</code> retorna nome, marca, embalagem e foto.</div></div>
+
+<div class="col"><div class="phone">
+ <div class="top">Meu comércio</div>
+ <div class="body">
+  <div><div class="lbl">CNPJ</div><div class="row"><div class="input" style="flex:3">00.000.000/0001-00</div><div class="btn" style="padding:6px">Buscar</div></div></div>
+  <div><div class="lbl">Razão social</div><div class="input">Preenchido pela BrasilAPI</div></div>
+  <div><div class="lbl">Nome fantasia</div><div class="input">Preenchido pela BrasilAPI</div></div>
+  <div><div class="lbl">Endereço</div><div class="input">Preenchido pela BrasilAPI</div></div>
+  <div><div class="lbl">Responsável</div><div class="input">Seu nome</div></div>
+  <div><div class="lbl">Avisar quando faltar</div><div class="chips"><div>3 dias</div><div class="on">7 dias</div><div>15 dias</div></div></div>
+  <div class="btn" style="margin-top:auto">Salvar comércio</div>
+ </div>
+ <div class="nav"><div>Validades</div><div>Produto</div><div class="on">Comércio</div></div>
+</div>
+<div class="note"><b>Tela 2 · Cadastro do comércio</b>Consome a <b style="display:inline">BrasilAPI</b>: <code>GET /api/cnpj/v1/{cnpj}</code> retorna razão social, nome fantasia e endereço.</div></div>
+
+</div>
+<p class="arrow" style="margin-top:28px">Fluxo: Comércio (configura prazo de aviso) → Produto (cadastra) → Validades (acompanha)</p>
+</body></html>
